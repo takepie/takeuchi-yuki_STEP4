@@ -9,13 +9,13 @@
 
 <?php
 
-$name = $_POST['name'];
-$age = $_POST['age'];
-$phone = $_POST['phone'];
-$email = $_POST['email'];
-$address = $_POST['address'];
-$question = $_POST['question'];
-$gender = $_POST['gender'];
+$name = $_POST['name'] ?? '';
+$age = $_POST['age'] ?? '';
+$phone = $_POST['phone'] ?? '';
+$email = $_POST['email'] ?? '';
+$address = $_POST['address'] ?? '';
+$question = $_POST['question'] ?? '';
+$gender = $_POST['gender'] ?? '';
 
 $error = "";
 
@@ -43,13 +43,13 @@ if ($error != "") {
     echo $error;
 } else {
 
-    echo "名前：" . $name . "<br>";
-    echo "年齢：" . $age . "<br>";
-    echo "電話番号：" . $phone . "<br>";
-    echo "メールアドレス：" . $email . "<br>";
-    echo "住所：" . $address . "<br>";
-    echo "質問：" . $question . "<br>";
-    echo "性別：" . $gender . "<br>";
+    echo "名前：" . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . "<br>";
+echo "年齢：" . htmlspecialchars($age, ENT_QUOTES, 'UTF-8') . "<br>";
+echo "電話番号：" . htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') . "<br>";
+echo "メールアドレス：" . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "<br>";
+echo "住所：" . htmlspecialchars($address, ENT_QUOTES, 'UTF-8') . "<br>";
+echo "質問：" . htmlspecialchars($question, ENT_QUOTES, 'UTF-8') . "<br>";
+echo "性別：" . htmlspecialchars($gender, ENT_QUOTES, 'UTF-8') . "<br>";
 }
 
 ?>
